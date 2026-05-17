@@ -1,0 +1,144 @@
+/* Responsive Styles - Optimized for Mobile & Desktop */
+
+/* ── Sidebar Overlay (global, not inside media query) ─────────────────── */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 2999; /* Just below sidebar z-index of 3000 */
+    display: none;
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+.sidebar-overlay.active {
+    display: block;
+}
+
+/* ── Common Mobile Breakpoint (Tablet & Phone) ────────────────────────── */
+@media (max-width: 991.98px) {
+
+    /* Main Content: take full width when sidebar is off-screen */
+    .col-md-9, .col-lg-10 {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 0 0 100% !important;
+    }
+
+    /* Collapse sidebar column so it doesn't reserve space */
+    .col-md-3, .col-lg-2 {
+        width: 0 !important;
+        padding: 0 !important;
+        flex: none !important;
+    }
+
+    /* Navbar: stretch full width on mobile */
+    .navbar {
+        left: 0 !important;
+    }
+
+    /* Footer: full width on mobile */
+    .system-footer {
+        margin-left: 0 !important;
+    }
+
+    /* Padding tweaks */
+    .p-4 {
+        padding: 1.5rem !important;
+    }
+
+    /* Dashboard Stats */
+    .stat-card {
+        padding: 15px !important;
+        margin-bottom: 12px;
+    }
+
+    .stat-number {
+        font-size: 1.8rem !important;
+    }
+
+    /* Navbar brand text */
+    .navbar-brand {
+        font-size: 1.1rem !important;
+    }
+}
+
+/* ── Small Phones (≤576px) ────────────────────────────────────────────── */
+@media (max-width: 576px) {
+
+    .p-4 {
+        padding: 1rem !important;
+    }
+
+    .card-body {
+        padding: 1rem !important;
+    }
+
+    /* Typography */
+    h2 {
+        font-size: 1.25rem !important;
+    }
+
+    /* Tables */
+    .table-responsive {
+        border: 0;
+    }
+
+    /* Chatbot widget – keep fully on screen */
+    #chatbot-window {
+        width: 92vw !important;
+        height: 70vh !important;
+        right: 4vw !important;
+        bottom: 80px !important;
+        left: auto !important;
+    }
+
+    #chatbot-toggle {
+        width: 50px !important;
+        height: 50px !important;
+    }
+}
+
+/* ── Tablet-only tweaks (768px – 991.98px) ────────────────────────────── */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .stat-card {
+        margin-bottom: 20px;
+    }
+}
+
+/* ── Table Scroll Helper ──────────────────────────────────────────────── */
+.table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 1rem;
+    border-radius: 12px;
+}
+
+/* ── Mobile Utility: Center Text ─────────────────────────────────────── */
+@media (max-width: 576px) {
+    .text-mobile-center {
+        text-align: center !important;
+    }
+}
+
+/* ── Print Styles ─────────────────────────────────────────────────────── */
+@media print {
+    .sidebar,
+    .navbar,
+    .btn,
+    #chatbot-widget,
+    .action-buttons {
+        display: none !important;
+    }
+
+    body {
+        background: white !important;
+    }
+
+    .container-fluid {
+        padding: 0 !important;
+    }
+}
